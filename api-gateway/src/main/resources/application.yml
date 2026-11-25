@@ -1,0 +1,166 @@
+
+server:
+  port: 8090
+
+spring:
+  application:
+    name: bankflow-api-gateway
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          # Global Gateway Timeout Configuration
+          httpclient:
+            connect-timeout: 2000
+            response-timeout: 10s
+
+          routes:
+            # Auth Login - Strict Rate Limit
+            - id: auth-login
+              uri: http://localhost:8086
+              predicates:
+                - Path=/api/v1/auth/login
+                - Method=POST
+              filters:
+                - name: RequestRateLimiter
+                  args:
+                    key-resolver: "#{@clientKeyResolver}"
+                    rate-limiter: "#{@loginRateLimiter}"
+
+            # Auth Refresh - Refresh Access Token
+            - id: auth-refresh
+              uri: http://localhost:8086
+              predicates:
+                - Path=/api/v1/auth/refresh
+                - Method=POST
+
+            # Auth Logout - Revoke Refresh Session
+            - id: auth-logout
+              uri: http://localhost:8086
+              predicates:
+                - Path=/api/v1/auth/logout
+                - Method=POST
+
+            # Auth Registration
+            - id: auth-register
+              uri: http://localhost:8086
+              predicates:
+                - Path=/api/v1/auth/register
+                - Method=POST
+
+            # Admin - Customer List
+            - id: auth-admin-customers
+              uri: http://localhost:8086
+              predicates:
+                - Path=/api/v1/auth/admin/customers
+                - Method=GET
+
+            # Admin - Customer Count
+            - id: auth-admin-customer-count
+              uri: http://localhost:8086
+              predicates:
+                - Path=/api/v1/auth/admin/customers/count
+                - Method=GET
+
+            # Auth - Customer Lookup
+            - id: auth-customer-lookup
+              uri: http://localhost:8086
+              predicates:
+                - Path=/api/v1/auth/customers/**
+                - Method=GET
+              filters:
+                - name: RequestRateLimiter
+                  args:
+                    key-resolver: "#{@clientKeyResolver}"
+                    rate-limiter: "#{@generalApiRateLimiter}"
+
+            # Account Service
+            - id: account-service
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/v1/accounts/**
+              filters:
+                - name: RequestRateLimiter
+                  args:
+                    key-resolver: "#{@clientKeyResolver}"
+                    rate-limiter: "#{@generalApiRateLimiter}"
+
+            # Transaction Service
+            - id: transaction-service
+              uri: http://localhost:8080
+              predicates:
+                - Path=/api/v1/transactions/**
+              filters:
+                - name: RequestRateLimiter
+                  args:
+                    key-resolver: "#{@clientKeyResolver}"
+                    rate-limiter: "#{@generalApiRateLimiter}"
+
+            # Fraud Service
+            - id: fraud-service
+              uri: http://localhost:8087
+              predicates:
+                - Path=/api/v1/fraud/**
+              filters:
+                - name: RequestRateLimiter
+                  args:
+                    key-resolver: "#{@clientKeyResolver}"
+                    rate-limiter: "#{@generalApiRateLimiter}"
+
+            # Customer Issue Service
+            - id: customer-issue-service
+              uri: http://localhost:8084
+              predicates:
+                - Path=/api/v1/customer-issues/**
+              filters:
+                - name: RequestRateLimiter
+                  args:
+                    key-resolver: "#{@clientKeyResolver}"
+                    rate-limiter: "#{@generalApiRateLimiter}"
+
+            # AI Customer Assistant
+            - id: customer-assistant-service
+              uri: http://localhost:8084
+              predicates:
+                - Path=/api/v1/customer-assistant/**
+              metadata:
+                response-timeout: 90000
+              filters:
+                - name: RequestRateLimiter
+                  args:
+                    key-resolver: "#{@clientKeyResolver}"
+                    rate-limiter: "#{@generalApiRateLimiter}"
+
+            # Notification Service
+            - id: notification-service
+              uri: http://localhost:8085
+              predicates:
+                - Path=/api/v1/notifications/**
+              filters:
+                - name: RequestRateLimiter
+                  args:
+                    key-resolver: "#{@clientKeyResolver}"
+                    rate-limiter: "#{@generalApiRateLimiter}"
+
+            # Audit Log Service - Admin Audit Logs
+            - id: audit-log-service
+              uri: http://localhost:8082
+              predicates:
+                - Path=/api/v1/audit-logs,/api/v1/audit-logs/**
+                - Method=GET
+              filters:
+                - name: RequestRateLimiter
+                  args:
+                    key-resolver: "#{@clientKeyResolver}"
+                    rate-limiter: "#{@generalApiRateLimiter}"
+
+bankflow:
+  jwt:
+    secret: ${JWT_SECRET}
+    issuer: bankflow-auth

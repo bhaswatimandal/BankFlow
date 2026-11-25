@@ -1,0 +1,115 @@
+
+services:
+
+  account-service:
+    image: bankflow-account-service:latest
+    container_name: bankflow-account-service
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/bankflow_account
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY}
+
+  transaction-service:
+    image: bankflow-transaction-service:latest
+    container_name: bankflow-transaction-service
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/bankflow_transaction
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      ACCOUNT_SERVICE_BASE_URL: http://account-service:8081
+      FRAUD_SERVICE_BASE_URL: http://fraud-service:8087
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY}
+
+  auth-service:
+    image: bankflow-auth-service:latest
+    container_name: bankflow-auth-service
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/bankflow_auth
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      COOKIE_SECURE: "false"
+
+  fraud-service:
+    image: bankflow-fraud-service:latest
+    container_name: bankflow-fraud-service
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/bankflow_fraud
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      SPRING_DATA_REDIS_HOST: redis
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+
+  notification-service:
+    image: bankflow-notification-service:latest
+    container_name: bankflow-notification-service
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/bankflow_notification
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+
+  audit-log-service:
+    image: bankflow-audit-service:latest
+    container_name: bankflow-audit-service
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/bankflow_audit
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+
+  customer-issue-service:
+    image: bankflow-customer-issue-service:latest
+    container_name: bankflow-customer-issue-service
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/bankflow_customer_issue_db
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      SPRING_AI_OLLAMA_BASE_URL: http://host.docker.internal:11434
+      TRANSACTION_SERVICE_BASE_URL: http://transaction-service:8080
+      ACCOUNT_SERVICE_BASE_URL: http://account-service:8081
+      FRAUD_SERVICE_BASE_URL: http://fraud-service:8087
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+
+  api-gateway:
+    image: bankflow-api-gateway:latest
+    container_name: bankflow-api-gateway
+    restart: unless-stopped
+    depends_on:
+      - auth-service
+      - account-service
+      - transaction-service
+      - fraud-service
+      - customer-issue-service
+      - notification-service
+      - audit-log-service
+    ports:
+      - "8090:8090"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATA_REDIS_HOST: redis
+      JWT_SECRET: ${JWT_SECRET}
+
+networks:
+  default:
+    external: true
+    name: bankflow-parent_default

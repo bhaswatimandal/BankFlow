@@ -1,0 +1,338 @@
+
+.admin-settings-page {
+    padding-bottom: 28px;
+    color: #172554;
+}
+
+.admin-settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 23px;
+}
+
+.admin-settings-header h1 {
+    margin: 0;
+    color: #172554;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.admin-settings-header p {
+    margin: 7px 0 0;
+    color: #8490a5;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.admin-settings-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #edf4ff;
+    color: #3474d4;
+}
+
+.admin-settings-profile-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 22px;
+    padding: 22px;
+    border: 1px solid #e7edf5;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 7px 22px rgba(15, 23, 42, 0.035);
+}
+
+.admin-settings-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 17px;
+    background: #edf4ff;
+    color: #3474d4;
+}
+
+.admin-settings-profile-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.admin-settings-profile-info h2 {
+    margin: 0;
+    color: #172554;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.admin-settings-profile-info p {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: #718096;
+    font-size: 12px;
+}
+
+.admin-settings-profile-info > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+    color: #168052;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.admin-settings-session-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #168052;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-settings-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #20a36b;
+}
+
+.admin-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.admin-settings-card {
+    padding: 22px;
+    border: 1px solid #e7edf5;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 7px 22px rgba(15, 23, 42, 0.035);
+}
+
+.admin-settings-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.admin-settings-card-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+}
+
+.admin-settings-card-icon.profile {
+    background: #edf4ff;
+    color: #3474d4;
+}
+
+.admin-settings-card-icon.security {
+    background: #eaf8f1;
+    color: #168052;
+}
+
+.admin-settings-card-icon.session {
+    background: #f2efff;
+    color: #7355bd;
+}
+
+.admin-settings-card-heading h3 {
+    margin: 0;
+    color: #172554;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.admin-settings-card-heading p {
+    margin: 5px 0 0;
+    color: #8490a5;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.admin-settings-field {
+    margin-bottom: 17px;
+}
+
+.admin-settings-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #8490a5;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+}
+
+.admin-settings-field > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid #e8edf4;
+    border-radius: 9px;
+    background: #f9fbfe;
+    color: #405273;
+    font-size: 12px;
+}
+
+.admin-settings-field > div svg {
+    flex-shrink: 0;
+    color: #8498b7;
+}
+
+.admin-settings-field > div span {
+    overflow-wrap: anywhere;
+}
+
+.admin-settings-note {
+    margin: 6px 0 0;
+    padding-top: 13px;
+    border-top: 1px solid #edf1f6;
+    color: #98a2b3;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.admin-settings-security-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 0;
+    border-top: 1px solid #edf1f6;
+}
+
+.admin-settings-security-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background: #f3f7fc;
+    color: #5274a8;
+}
+
+.admin-settings-security-item strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #334b7d;
+    font-size: 12px;
+}
+
+.admin-settings-security-item p {
+    margin: 0;
+    color: #8490a5;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.admin-settings-session-card {
+    margin-bottom: 22px;
+}
+
+.admin-settings-session-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 16px;
+    border-top: 1px solid #edf1f6;
+}
+
+.admin-settings-session-row strong {
+    color: #334b7d;
+    font-size: 12px;
+}
+
+.admin-settings-session-row p {
+    margin: 5px 0 0;
+    color: #8490a5;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.admin-settings-logout {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid #f0d4d4;
+    border-radius: 9px;
+    background: #fff6f6;
+    color: #bd4545;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.admin-settings-logout:hover {
+    background: #ffeded;
+}
+
+.admin-settings-footer {
+    padding: 12px 0;
+    color: #a0aabb;
+    font-size: 10px;
+    text-align: center;
+}
+
+.admin-settings-logout:focus-visible {
+    outline: 3px solid rgba(58, 111, 211, 0.25);
+    outline-offset: 2px;
+}
+
+@media (max-width: 850px) {
+    .admin-settings-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-settings-profile-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 17px;
+    }
+
+    .admin-settings-session-status {
+        width: 100%;
+        padding-left: 75px;
+    }
+
+    .admin-settings-card {
+        padding: 17px;
+    }
+
+    .admin-settings-session-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

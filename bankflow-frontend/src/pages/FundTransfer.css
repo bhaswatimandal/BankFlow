@@ -1,0 +1,266 @@
+
+/* ================================
+   BANKFLOW - FUND TRANSFER PAGE
+================================ */
+
+.transfer-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 10px 40px;
+    color: #172554;
+}
+
+/* Page Header */
+
+.transfer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.transfer-header h1 {
+    margin: 0;
+    font-size: 29px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+    color: #14213d;
+}
+
+.transfer-header p {
+    margin: 8px 0 0;
+    color: #718096;
+    font-size: 14px;
+}
+
+/* Main Transfer Card */
+
+.transfer-card {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(15, 35, 75, 0.07);
+}
+
+/* Card Heading */
+
+.transfer-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 24px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #edf1f7;
+}
+
+.transfer-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #ffffff;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border-radius: 14px;
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.2);
+}
+
+.transfer-card-heading h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: #172554;
+}
+
+.transfer-card-heading p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #8190a5;
+}
+
+/* Form */
+
+.transfer-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.transfer-card form label {
+    margin-top: 9px;
+    font-size: 13px;
+    font-weight: 650;
+    color: #334155;
+}
+
+.transfer-card form input,
+.transfer-card form select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1e293b;
+    background: #f8faff;
+    border: 1px solid #dce4ef;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+}
+
+.transfer-card form input::placeholder {
+    color: #a0aec0;
+}
+
+.transfer-card form input:focus,
+.transfer-card form select:focus {
+    background: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.transfer-card form input:disabled,
+.transfer-card form select:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Security Note */
+
+.transfer-security-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 8px;
+    padding: 14px 15px;
+    color: #166534;
+    background: #f0fdf4;
+    border: 1px solid #dcfce7;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.transfer-security-note svg {
+    flex-shrink: 0;
+}
+
+/* Success Message */
+
+.transfer-success {
+    margin: 8px 0;
+    padding: 13px 15px;
+    color: #166534;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Error Message */
+
+.transfer-error {
+    margin: 8px 0;
+    padding: 13px 15px;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Submit Button */
+
+.transfer-card form button {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 12px;
+    padding: 13px 18px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border: none;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    box-shadow: 0 7px 16px rgba(37, 99, 235, 0.18);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                opacity 0.2s ease;
+}
+
+.transfer-card form button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.25);
+}
+
+.transfer-card form button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.transfer-card form button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+    box-shadow: none;
+}
+
+/* Loading / Empty States */
+
+.transfer-card > p {
+    padding: 20px 10px;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .transfer-page {
+        padding: 10px 4px 30px;
+    }
+
+    .transfer-header h1 {
+        font-size: 24px;
+    }
+
+    .transfer-card {
+        padding: 24px 20px;
+        border-radius: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .transfer-header h1 {
+        font-size: 21px;
+    }
+
+    .transfer-header p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .transfer-card {
+        padding: 20px 15px;
+    }
+
+    .transfer-card-heading h2 {
+        font-size: 17px;
+    }
+
+    .transfer-card form input,
+    .transfer-card form select {
+        font-size: 13px;
+    }
+}

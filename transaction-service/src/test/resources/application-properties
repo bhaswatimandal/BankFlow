@@ -1,0 +1,17 @@
+spring.datasource.url=jdbc:h2:mem:bankflow-test
+spring.datasource.driver-class-name=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+
+spring.jpa.hibernate.ddl-auto=create-drop
+
+spring.h2.console.enabled=false
+
+spring.task.scheduling.enabled=false
+
+transaction.recovery.interval=1h
+transaction.recovery.stale-after=1h
+
+spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
+
+bankflow.jwt.secret=MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=

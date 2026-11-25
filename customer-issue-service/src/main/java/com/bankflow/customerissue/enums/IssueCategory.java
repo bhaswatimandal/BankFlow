@@ -1,0 +1,14 @@
+
+package com.bankflow.customerissue.enums;
+
+public enum IssueCategory {
+    TRANSACTION_FAILED,
+    TRANSACTION_PENDING,
+    TRANSACTION_NOT_RECEIVED,
+    FRAUD_BLOCK,
+    SUSPECTED_FRAUD,
+    BALANCE_DISCREPANCY,
+    ACCOUNT_ISSUE,
+    NOTIFICATION_ISSUE,
+    OTHER
+}
